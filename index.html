@@ -164,13 +164,17 @@
         /* Target image element: Expects transparent background PNG */
         .avatar-box img {
             width: 240%;
-            height: auto;
+            height: 200%;
             object-fit: contain;
             margin-top: -175px;
             filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.15));
             transition: transform 0.3s ease;
         }
-        
+        img, video 
+        {
+          max-width: 100%;
+          height: auto;
+        }
         .avatar-placeholder {
             font-size: 11px;
             text-transform: uppercase;
