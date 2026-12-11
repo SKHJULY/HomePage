@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Your Name | Research Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-primary: #1e3a8a;
+            --accent-secondary: #0284c7;
+            --border-subtle: #e2e8f0;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(2, 132, 199, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(30, 58, 138, 0.06) 0%, transparent 40%);
+            background-attachment: fixed;
+            line-height: 1.7;
+            margin: 0; padding: 0;
+        }
+
+        /* Modern Navigation Bar */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            margin: 0; padding: 0;
+        }
+
+        .nav-menu a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu a.active, .nav-menu a:hover {
+            color: var(--accent-secondary);
+        }
+
+        /* Layout Framework */
+        .container {
+            max-width: 1100px;
+            margin: 100px auto 60px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 50px;
+        }
+
+        @media (max-width: 868px) {
+            .container { grid-template-columns: 1fr; gap: 40px; }
+            aside { position: static !important; }
+        }
+
+        /* Sidebar Profile Card */
+        aside { position: sticky; top: 100px; height: fit-content; }
+
+        .profile-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Standout Floating PNG/Transparent Photo Frame */
+        .avatar-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 24px auto;
+            z-index: 5;
+        }
+
+        /* Glowing backing graphic aura */
+        .avatar-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 145px; height: 145px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            filter: blur(15px);
+            opacity: 0.35;
+            animation: pulse-glow 4s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        /* Sharp high-contrast ring */
+        .avatar-ring {
+            position: absolute;
+            top: 0; left: 0; width: 160px; height: 160px;
+            border: 2px dashed rgba(2, 132, 199, 0.4);
+            border-radius: 50%;
+            animation: spin-slow 20s linear infinite;
+            z-index: 2;
+        }
+
+        /* High Contrast Transparent Avatar Frame */
+        .avatar-box {
+            position: absolute;
+            top: 8px; left: 8px;
+            width: 144px; height: 144px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 2px solid #ffffff;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05), var(--shadow-sm);
+            z-index: 3;
+            overflow: visible; /* Allows transparent subject to pop outside slightly if using true PNG */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Target image element: Expects transparent background PNG */
+        .avatar-box img {
+            width: 110%;
+            height: 110%;
+            object-fit: contain;
+            margin-top: -10px;
+            filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.15));
+            transition: transform 0.3s ease;
+        }
+        
+        .avatar-placeholder {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-primary);
+            font-weight: 700;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .avatar-container:hover .avatar-box img {
+            transform: scale(1.05) translateY(-4px);
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 0.25; filter: blur(10px); }
+            100% { opacity: 0.45; filter: blur(20px); }
+        }
+        @keyframes spin-slow {
+            100% { transform: rotate(360deg); }
+        }
+
+        .profile-card h1 { font-size: 24px; font-weight: 700; margin: 0 0 6px 0; letter-spacing: -0.5px; }
+        .profile-card .role { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-secondary); margin-bottom: 16px; }
+        .profile-card .institution { font-size: 14px; color: var(--text-muted); margin: 0 0 24px 0; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px; width: 100%; padding: 12px;
+            font-size: 14px; font-weight: 600; border-radius: 10px;
+            text-decoration: none; transition: all 0.2s ease; cursor: pointer; border: none;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--accent-primary), #1e40af); color: white; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3); }
+        .btn-secondary { background: var(--surface-color); color: var(--text-main); border: 1px solid var(--border-subtle); margin-top: 10px; }
+        .btn-secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+        /* Main Content Base */
+        main section {
+            background: var(--surface-color);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 40px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+        }
+
+        /* Abstract Node Graphic Vector Embed inside page background */
+        .section-graphic {
+            position: absolute;
+            top: -20px; right: -20px;
+            width: 140px; height: 140px;
+            opacity: 0.04;
+            pointer-events: none;
+            color: var(--accent-primary);
+        }
+
+        h2 { font-size: 22px; font-weight: 700; margin-top: 0; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+        h2::after { content: ''; flex: 1; height: 1px; background: var(--border-subtle); }
+
+        .interest-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+        .tag { background: #f1f5f9; color: #334155; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid rgba(0,0,0,0.02); }
+
+        .featured-box {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.02), rgba(2, 132, 199, 0.02));
+            border-left: 4px solid var(--accent-secondary);
+            padding: 20px; border-radius: 0 var(--radius) var(--radius) 0; margin: 24px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+                RESEARCH.CORE
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">About</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="service.html">Service</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <div class="profile-card">
+                <div class="avatar-container">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-box">
+                        <!-- Drop a transparent PNG here (e.g., photo.png). It will blend and float seamlessly over the blurred surface -->
+                        <div class="avatar-placeholder">Transparent PNG Headshot</div>
+                    </div>
+                </div>
+                
+                <h1>Dr. Your Name</h1>
+                <div class="role">Postdoctoral Fellow</div>
+                <div class="institution">Department of Computer Science<br>University Name</div>
+                
+                <a href="mailto:your.email@university.edu" class="btn btn-primary">✉️ Contact Email</a>
+                <a href="#" class="btn btn-secondary">📄 Download Full CV</a>
+            </div>
+        </aside>
+
+        <main>
+            <section>
+                <!-- Embedded Academic Vector Graphic Background Symbol -->
+                <svg class="section-graphic" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="50" cy="50" r="30" stroke-dasharray="4 4"/>
+                    <path d="M20 50h60M50 20v60M28 28l44 44M28 72l44-44"/>
+                </svg>
+
+                <h2>Biography</h2>
+                <p>Welcome! I am a computer scientist and researcher exploring the complex landscapes of distributed processing frameworks, machine learning alignment paradigms, and computational resource optimization architectures.</p>
+                
+                <div class="featured-box">
+                    <strong>Current Project Scope:</strong> Investigating mathematical frameworks to guarantee neural network alignment benchmarks inside completely decentralized, high-throughput database ecosystems.
+                </div>
+
+                <p>My work translates structural algorithmic theories into tangible software runtimes. I collaborate closely with interdisciplinary labs around the world to ensure system safety without bottlenecking execution metrics.</p>
+                
+                <h3 style="font-size: 16px; margin-top: 32px;">Primary Core Domains</h3>
+                <div class="interest-grid">
+                    <span class="tag">🛡️ Decentralized Compute Protocols</span>
+                    <span class="tag">⚖️ Algorithmic Policy & Alignment</span>
+                    <span class="tag">📊 High-Throughput Stream Architecture</span>
+                    <span class="tag">🔬 Stochastic Gradient Optimization</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
